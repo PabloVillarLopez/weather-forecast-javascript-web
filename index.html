@@ -4,8 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pronóstico de 7 días</title>
+    <script src="weather.js" defer></script>
 </head>
 <body>
-    
+    <main class="container">
+        <header class="header">
+            <h1>Pronóstico semanal</h1>
+            <section class="resume" aria-label="Medias semanales">
+                <div class="stat">
+                    <span>Media temperaturas máximas</span>
+                    <strong id="max-average">-- °C</strong>
+                </div>
+
+                <div class="stat">
+                    <span>Media temperaturas mínimas</span>
+                    <strong id="min-average">-- °C</strong>
+                </div>
+            </section>
+        </header>
+
+        <section id="forecast-grid" class="grid" aria-label="Pronóstico de 7 días"></section>
+    </main>
 </body>
 </html>
