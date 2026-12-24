@@ -31,3 +31,9 @@ const week = [
 ];
 
 console.log(semana[0].averageTemperature());
+
+const averageMax = week.reduce((counter, day) => counter + day.tempMax, 0) / week.length;
+const averageMin = week.reduce((counter, day) => counter + day.tempMin, 0) / week.length;
+
+console.log("Media de temperaturas máximas: ", averageMax);
+console.log("Media de temperaturas mínimas: ", averageMin);
