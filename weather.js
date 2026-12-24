@@ -37,3 +37,42 @@ const averageMin = week.reduce((counter, day) => counter + day.tempMin, 0) / wee
 
 console.log("Media de temperaturas máximas: ", averageMax);
 console.log("Media de temperaturas mínimas: ", averageMin);
+
+function createDayCard(dayObj, dayName) {
+    const article = document.createElement("article");
+    article.className = "card";
+
+    const title = document.createElement("h2");
+    title.className = "card_day";
+    title.textContent = dayName;
+
+    const img = document.createElement("img");
+    img.src = "";
+    img.alt = dayObj.weather
+
+    const weather = document.createElement("p");
+    weather.className = "weather_card";
+    weather.textContent = dayObj.generalWeather;
+
+    const temps = document.createElement("div");
+    temps.className = "temps_card";
+
+    const min = document.createElement("span");
+    min.textContent = `Min: ${dayObj.tempMin.toFixed(1)} °C`;
+
+    const max = document.createElement("span");
+    max.textContent = `Max: ${dayObj.tempMax.toFixed(1)} °C`;
+
+    temps.append(min, max);
+
+    const average = document.createElement("p");
+    average.className = "average_card";
+    average.textContent = `Average: ${dayObj.averageTemperature().toFixed(1)} °C`;
+
+    const wind = document.createElement("p");
+    wind.className = "wind_card";
+    wind.textContent = `Wind: ${dayObj.windSpeed} km/h`;
+
+    article.append(title, img, weather, temps, average, wind);
+    return article;
+}
