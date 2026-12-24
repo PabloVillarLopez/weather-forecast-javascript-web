@@ -7,3 +7,15 @@ const weather = {
         return (this.tempMin + this.tempMax) / 2;
     }
 };
+
+function createWeather(tempMin, tempMax, generalWeather, windSpeed) {
+    return {
+        tempMin,
+        tempMax,
+        generalWeather,
+        windSpeed,
+        averageTemperature() {
+            return (this.tempMin + this.tempMax) / 2;
+        }
+    };
+}
