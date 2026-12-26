@@ -39,11 +39,11 @@ console.log("Media de temperaturas máximas: ", averageMax);
 console.log("Media de temperaturas mínimas: ", averageMin);
 
 const WEATHER_ICONS = {
-    "soleado": "",
-    "parcialmente nublado": "",
-    "nublado": "",
-    "lluvia": "",
-    "nieve": ""
+    "soleado": "/weather-forecast-javascript-web/images/icono_soleado.png",
+    "parcialmente nublado": "/weather-forecast-javascript-web/images/icono_parcialmente_nublado.png",
+    "nublado": "/weather-forecast-javascript-web/images/icono_nublado.png",
+    "lluvia": "/weather-forecast-javascript-web/images/icono_lluvia.png",
+    "nieve": "/weather-forecast-javascript-web/images/icono_nieve.png"
 };
 
 function createDayCard(dayObj, dayName) {
@@ -83,4 +83,8 @@ function createDayCard(dayObj, dayName) {
 
     article.append(title, img, weather, temps, average, wind);
     return article;
+}
+
+function renderForecast(days) {
+
 }
