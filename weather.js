@@ -38,6 +38,14 @@ const averageMin = week.reduce((counter, day) => counter + day.tempMin, 0) / wee
 console.log("Media de temperaturas máximas: ", averageMax);
 console.log("Media de temperaturas mínimas: ", averageMin);
 
+const WEATHER_ICONS = {
+    "soleado": "",
+    "parcialmente nublado": "",
+    "nublado": "",
+    "lluvia": "",
+    "nieve": ""
+};
+
 function createDayCard(dayObj, dayName) {
     const article = document.createElement("article");
     article.className = "card";
@@ -47,8 +55,8 @@ function createDayCard(dayObj, dayName) {
     title.textContent = dayName;
 
     const img = document.createElement("img");
-    img.src = "";
-    img.alt = dayObj.weather
+    img.src = WEATHER_ICONS[dayObj.generalWeather];
+    img.alt = `Clima ${dayObj.generalWeather}`;
 
     const weather = document.createElement("p");
     weather.className = "weather_card";
@@ -67,11 +75,11 @@ function createDayCard(dayObj, dayName) {
 
     const average = document.createElement("p");
     average.className = "average_card";
-    average.textContent = `Average: ${dayObj.averageTemperature().toFixed(1)} °C`;
+    average.textContent = `Media: ${dayObj.averageTemperature().toFixed(1)} °C`;
 
     const wind = document.createElement("p");
     wind.className = "wind_card";
-    wind.textContent = `Wind: ${dayObj.windSpeed} km/h`;
+    wind.textContent = `Viento: ${dayObj.windSpeed} km/h`;
 
     article.append(title, img, weather, temps, average, wind);
     return article;
