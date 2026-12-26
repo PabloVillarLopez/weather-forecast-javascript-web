@@ -86,5 +86,20 @@ function createDayCard(dayObj, dayName) {
 }
 
 function renderForecast(days) {
+    const grid = document.getElementById("forecast-grid");
+    const elementMaxAverage = document.getElementById("max-average");
+    const elementMinAverage = document.getElementById("min-average");
 
+    if (!grid || !elementMaxAverage || !elementMinAverage) return;
+
+    const {averageMax, averageMin} = calculateAverageWeek(week);
+    elementMaxAverage.textContent = `${averageMax.toFixed(1)} °C`;
+    elementMinAverage.textContent = `${averageMin.toFixed(1)} °C`;
+
+    grid.replaceChildren();
+
+    days.forEach((dayObj, index) => {
+        const dayName = `Día ${index + 1}`;
+        grid.appendChild(createDayCard(dayObj, dayName));
+    });
 }
