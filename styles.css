@@ -18,3 +18,23 @@ body {
     background: var(--bg);
     color: var(--text);
 }
+
+.container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+}
+
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 1.75rem;
+}
