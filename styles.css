@@ -53,3 +53,19 @@ body {
     flex-direction: column;
     gap: 0.25rem;
 }
+
+.stat span {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.stat strong {
+    font-size: 1.15rem;
+    color: var(--accent);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
