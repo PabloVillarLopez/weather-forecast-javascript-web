@@ -30,7 +30,7 @@ const week = [
     createWeather(1.0, 15.0, "soleado", 10.0)
 ];
 
-console.log(semana[0].averageTemperature());
+console.log(week[0].averageTemperature());
 
 const averageMax = week.reduce((counter, day) => counter + day.tempMax, 0) / week.length;
 const averageMin = week.reduce((counter, day) => counter + day.tempMin, 0) / week.length;
