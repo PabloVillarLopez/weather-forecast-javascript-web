@@ -32,8 +32,24 @@ const week = [
 
 console.log(week[0].averageTemperature());
 
-const averageMax = week.reduce((counter, day) => counter + day.tempMax, 0) / week.length;
-const averageMin = week.reduce((counter, day) => counter + day.tempMin, 0) / week.length;
+//const averageMax = week.reduce((counter, day) => counter + day.tempMax, 0) / week.length;
+//const averageMin = week.reduce((counter, day) => counter + day.tempMin, 0) / week.length;
+
+function calculateAverageWeek(days) {
+    const totals = days.reduce(
+        (counter, day) => {
+            counter.max += day.tempMax;
+            counter.min += day.tempMin;
+            return counter;
+        },
+        {max: 0, min: 0}
+    );
+
+    return {
+        averageMax: totals.max / days.length,
+        averageMin: totals.min / days.length
+    };
+}
 
 console.log("Media de temperaturas máximas: ", averageMax);
 console.log("Media de temperaturas mínimas: ", averageMin);
@@ -55,6 +71,7 @@ function createDayCard(dayObj, dayName) {
     title.textContent = dayName;
 
     const img = document.createElement("img");
+    img.className = "card_icon";
     img.src = WEATHER_ICONS[dayObj.generalWeather];
     img.alt = `Clima ${dayObj.generalWeather}`;
 
