@@ -51,8 +51,8 @@ function calculateAverageWeek(days) {
     };
 }
 
-console.log("Media de temperaturas máximas: ", averageMax);
-console.log("Media de temperaturas mínimas: ", averageMin);
+//console.log("Media de temperaturas máximas: ", averageMax);
+//console.log("Media de temperaturas mínimas: ", averageMin);
 
 const WEATHER_ICONS = {
     "soleado": "/weather-forecast-javascript-web/images/icono_soleado.png",
@@ -109,7 +109,7 @@ function renderForecast(days) {
 
     if (!grid || !elementMaxAverage || !elementMinAverage) return;
 
-    const {averageMax, averageMin} = calculateAverageWeek(week);
+    const {averageMax, averageMin} = calculateAverageWeek(days);
     elementMaxAverage.textContent = `${averageMax.toFixed(1)} °C`;
     elementMinAverage.textContent = `${averageMin.toFixed(1)} °C`;
 
@@ -120,3 +120,7 @@ function renderForecast(days) {
         grid.appendChild(createDayCard(dayObj, dayName));
     });
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+    renderForecast(week);
+});
