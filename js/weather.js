@@ -36,6 +36,10 @@ console.log(week[0].averageTemperature());
 //const averageMin = week.reduce((counter, day) => counter + day.tempMin, 0) / week.length;
 
 function calculateAverageWeek(days) {
+    if (!Array.isArray(days) || days.length === 0) {
+        return {averageMax: 0, averageMin: 0};
+    }
+    
     const totals = days.reduce(
         (counter, day) => {
             counter.max += day.tempMax;
@@ -55,12 +59,22 @@ function calculateAverageWeek(days) {
 //console.log("Media de temperaturas mínimas: ", averageMin);
 
 const WEATHER_ICONS = {
-    "soleado": "/weather-forecast-javascript-web/images/icono_soleado.png",
-    "parcialmente nublado": "/weather-forecast-javascript-web/images/icono_parcialmente_nublado.png",
-    "nublado": "/weather-forecast-javascript-web/images/icono_nublado.png",
-    "lluvia": "/weather-forecast-javascript-web/images/icono_lluvia.png",
-    "nieve": "/weather-forecast-javascript-web/images/icono_nieve.png"
+    "soleado": "../images/icono_soleado.png",
+    "parcialmente nublado": "../images/icono_parcialmente_nublado.png",
+    "nublado": "../images/icono_nublado.png",
+    "lluvia": "../images/icono_lluvia.png",
+    "nieve": "../images/icono_nieve.png"
 };
+
+const WEEK_DAYS = [
+    "Lunes",
+    "Martes",
+    "Miércoles",
+    "Jueves",
+    "Viernes",
+    "Sábado",
+    "Domingo"
+];
 
 function createDayCard(dayObj, dayName) {
     const article = document.createElement("article");
@@ -72,7 +86,7 @@ function createDayCard(dayObj, dayName) {
 
     const img = document.createElement("img");
     img.className = "card_icon";
-    img.src = WEATHER_ICONS[dayObj.generalWeather];
+    img.src = WEATHER_ICONS[dayObj.generalWeather] || "";
     img.alt = `Clima ${dayObj.generalWeather}`;
 
     const weather = document.createElement("p");
@@ -116,7 +130,7 @@ function renderForecast(days) {
     grid.replaceChildren();
 
     days.forEach((dayObj, index) => {
-        const dayName = `Día ${index + 1}`;
+        const dayName = WEEK_DAYS[index] || `Día ${index + 1}`;
         grid.appendChild(createDayCard(dayObj, dayName));
     });
 }
